@@ -662,6 +662,31 @@ PROJECTS = [
                     'on every line, a click downloads its Excel order, then the chart of one product with its stock, '
                     'forecast and planned deliveries, then back to the top',
     },
+    {
+        'name': 'Dead-Stock',
+        'slug': 'dead-stock',
+        'desc': 'A decision for every slow-moving product of Lumo, the shop from Data-Generator: mark it down, wait '
+                'or sell it to an outlet, with a one-sentence reason and the cash in 90 days. Replayed on 2024 and '
+                "graded against the answer key, its decisions keep the 2.3% of cash the shop's markdowns by eye lost.",
+        'uses_label': 'Methods:',
+        'uses': ['price elasticity', 'Poisson regression', 'stockouts as censored demand', 'empirical Bayes',
+                 'answer-key grading'],
+        'stack': [('Python', 'python'), ('pandas', 'pandas'), ('DuckDB', None), ('SciPy', None),
+                  ('Dash', None), ('Plotly', 'plotly')],
+        'url': 'https://github.com/tlabedzki/Dead-Stock',
+        'run': 'python -m ui.app',
+        'serve': 'Dash is running on http://127.0.0.1:8050/',
+        'host': '127.0.0.1:8050',
+        # zlecenie 771: no animated demo in the Dead-Stock README, so a scrolled shot as for Data-Generator. The app of
+        # tag v1.0.0 at 1100 CSS px (at 960 the decision table cuts its last column), device scale 1920/1100, so
+        # make_shot.py --bottom 3950 and the stops are in units of a 960 px page.
+        'shot': 'dead-stock.webp',
+        'stops': [0, 440, 1360, 2370, 3350],
+        'rest': 440,  # the decision list: a decision, a reason and the cash in 90 days on every line
+        'shot_alt': 'its web app (Dash) scrolls from the decision list, with a reason and the cash in 90 days on '
+                    "every line, through one product's cash at every markdown depth and the 2024 replay against the "
+                    "shop's markdowns by eye to the price elasticity of every category",
+    },
 ]
 SHOT_VIEW = 600  # CSS px of the app page visible in the browser frame (at 960 CSS px wide)
 BUTTON = 'view-project'
