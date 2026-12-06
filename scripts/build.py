@@ -130,7 +130,8 @@ def banner(theme: str, narrow: bool) -> Svg:
 
     cx = W / 2
     prompt_size, name_size, role_size, tag_size = (13, 42, 13.5, 17) if narrow else (15, 64, 18, 21)
-    ys = (100, 182, 226, 266, 334) if narrow else (96, 180, 224, 262, 308)
+    # the block (prompt cap line to tagline baseline) sits 3-4 px above the panel's centre in both widths
+    ys = (135, 217, 261, 301) if narrow else (96, 180, 224, 262)
     # prompt line
     prompt = 'insighteo@command-center:~$ whoami'
     px = cx - width(prompt, 'mono-400', prompt_size) / 2
@@ -150,29 +151,6 @@ def banner(theme: str, narrow: bool) -> Svg:
     for i, line in enumerate(lines):
         svg.add(svg.text(cx, ys[3] + i * tag_size * 1.35, line, 'sans-400', tag_size, p['soft'], anchor='middle',
                          cls='up', style=f'animation-delay:{n_end + 0.45:.2f}s'))
-    # status pill
-    label = 'open to projects'
-    site = 'insighteo.pl'
-    pill_size = 13 if narrow else 14
-    tw = width(label, 'mono-400', pill_size)
-    sw = width(site, 'mono-400', pill_size)
-    pw = 34 + tw + 26 + sw + 18
-    pxl = cx - pw / 2
-    py = ys[4] + (len(lines) - 1) * tag_size * 1.35 * (1 if narrow else 0)
-    svg.css.append('@keyframes ping{0%{r:4px;opacity:.8}100%{r:11px;opacity:0}}'
-                   '.ping{animation:ping 1.8s ease-out 0s infinite;opacity:0}')
-    svg.add(f'<g class="up" style="animation-delay:{n_end + 0.7:.2f}s">'
-            f'<rect x="{pxl:.1f}" y="{py - 21}" width="{pw:.1f}" height="32" rx="16" fill="{p["accent2"]}" '
-            f'fill-opacity="0.10" stroke="{p["accent2"]}" stroke-opacity="0.45"/>'
-            f'<circle class="ping" cx="{pxl + 18:.1f}" cy="{py - 5}" r="4" fill="{p["accent2"]}"/>'
-            f'<circle cx="{pxl + 18:.1f}" cy="{py - 5}" r="4" fill="{p["accent2"]}"/>'
-            + svg.text(pxl + 32, py, label, 'mono-400', pill_size, p['accent2'])
-            # the dot sits midway between the inks of 's' and 'i', not their advance boxes: in Plex Mono 's' ends
-            # 0.076 em before its box, 'i' starts 0.106 em into its box and '·' is centred in its own box
-            + svg.text(pxl + 32 + tw + 13 + pill_size * (0.106 - 0.076) / 2, py, '·', 'mono-400', pill_size,
-                       p['muted'], anchor='middle')
-            + svg.text(pxl + 32 + tw + 26, py, site, 'mono-400', pill_size, p['ink'])
-            + '</g>')
     return svg
 
 
